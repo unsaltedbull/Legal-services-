@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomas Agbara | International Immigration Attorney</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #2b6cb0;
+            --light: #f7fafc;
+            --gold: #d4af37;
+        }
+        
+        body {
+            color: var(--secondary);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .tagline {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Profile Section */
+        .profile {
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+            gap: 50px;
+        }
+        
+        .profile-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .profile-content {
+            flex: 2;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--gold);
+            display: inline-block;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #f1f5f9;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .service-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .service-list li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .service-list li:before {
+            content: "✓";
+            color: var(--gold);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Tools Section */
+        .tools {
+            padding: 80px 0;
+        }
+        
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-item {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+        
+        .tool-icon {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+        
+        /* Value Proposition */
+        .value-prop {
+            padding: 80px 0;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .value-prop .section-title {
+            color: white;
+            border-bottom: 3px solid var(--gold);
+        }
+        
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .value-item {
+            padding: 30px;
+        }
+        
+        .value-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .credentials {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cred-badge {
+            background-color: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Thomas <span>Agbara</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#value">Value</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="tagline">International Attorney & Chartered Mediator</div>
+            <h1>Remote, Cost-Efficient U.S. Immigration Legal Support</h1>
+            <p>Providing high-quality legal services to law firms with precision, consistency, and quick turnaround</p>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile">
+        <div class="container" style="display: flex; align-items: center; gap: 50px;">
+            <div class="profile-img">
+                <!-- Replace with your actual photo -->
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Thomas Agbara">
+            </div>
+            <div class="profile-content">
+                <h2 class="section-title">Thomas Agbara</h2>
+                <p>I am an international attorney providing remote, cost-efficient, and high-quality U.S. immigration legal support to law firms. I specialize in preparing strong, well-structured filings with quick turnaround while helping firms reduce workload and operational expenses.</p>
+                <p>With expertise in legal compliance, consultation, and personnel training, I bring experience, precision, and consistency to every case. My commitment is to deliver reliable, streamlined, and high-quality work that improves client outcomes while keeping costs manageable.</p>
+                <div class="credentials">
+                    <div class="cred-badge">International Attorney</div>
+                    <div class="cred-badge">Chartered Mediator</div>
+                    <div class="cred-badge">U.S. Immigration Law</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Specialized Immigration Services</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">Comprehensive legal support across all major immigration categories</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>RFE, NOID & NOIR Responses</h3>
+                    <p>Comprehensive, evidence-driven drafting to address complex USCIS requests</p>
+                    <ul class="service-list">
+                        <li>Detailed legal analysis</li>
+                        <li>Evidence organization</li>
+                        <li>Persuasive argument drafting</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Family-Based Immigration</h3>
+                    <p>Full-service support for family reunification cases</p>
+                    <ul class="service-list">
+                        <li>AOS Applications</li>
+                        <li>N-400 Naturalization</li>
+                        <li>I-751 Removal of Conditions</li>
+                        <li>I-90 Replacement Green Cards</li>
+                        <li>I-130 Petitions</li>
+                        <li>Humanitarian Parole</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Employment-Based Petitions</h3>
+                    <p>Expert drafting and evidence organization for employment cases</p>
+                    <ul class="service-list">
+                        <li>O-1 Extraordinary Ability</li>
+                        <li>EB-1 Outstanding Researchers</li>
+                        <li>EB-2 NIW (National Interest Waiver)</li>
+                        <li>Full petition drafting</li>
+                        <li>Evidence strategy development</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Asylum & Removal Defense</h3>
+                    <p>Comprehensive representation in complex immigration proceedings</p>
+                    <ul class="service-list">
+                        <li>Affirmative & Defensive Asylum</li>
+                        <li>Motions to Reopen</li>
+                        <li>Motions for Stay of Removal</li>
+                        <li>Cancellation of Removal</li>
+                        <li>Appellate briefs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="tools">
+        <div class="container">
+            <h2 class="section-title">Research & Case Development Tools</h2>
+            <p>Utilizing industry-leading platforms for comprehensive legal research and case preparation</p>
+            
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <i class="fas fa-portrait tool-icon"></i>
+                    <span>USCIS Portals</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-balance-scale tool-icon"></i>
+                    <span>Lexis Advance</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-database tool-icon"></i>
+                    <span>ACIS</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-book tool-icon"></i>
+                    <span>eCFR</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-search tool-icon"></i>
+                    <span>Case Law Databases</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-chart-line tool-icon"></i>
+                    <span>Legal Analytics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section id="value" class="value-prop">
+        <div class="container">
+            <h2 class="section-title">Why Partner With Me</h2>
+            
+            <div class="value-grid">
+                <div class="value-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Quick Turnaround</h3>
+                    <p>Timely filings without compromising quality or attention to detail</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Cost-Efficient</h3>
+                    <p>Reduce operational expenses while maintaining high-quality representation</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Precision & Consistency</h3>
+                    <p>Meticulous attention to detail across all filings and cases</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Improved Outcomes</h3>
+                    <p>Strategically prepared cases designed for successful adjudication</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Streamline Your Immigration Practice?</h2>
+            <p style="max-width: 700px; margin: 0 auto 20px; font-size: 1.1rem;">
+                Let's discuss how I can support your firm with reliable, high-quality immigration legal work. 
+                Contact me to explore a partnership that reduces your workload while maintaining exceptional client outcomes.
+            </p>
+            <a href="mailto:thomas@example.com" class="contact-btn">
+                <i class="fas fa-envelope"></i> Contact Thomas
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Thomas Agbara | International Attorney & Chartered Mediator</p>
+            <p>U.S. Immigration Legal Support | Compliance | Consultation | Training</p>
+            
+            <div class="credentials">
+                <div class="cred-badge">Attorney-at-Law</div>
+                <div class="cred-badge">Chartered Mediator</div>
+                <div class="cred-badge">Immigration Specialist</div>
+            </div>
+            
+            <p style="margin-top: 30px; opacity: 0.8;">Thank you for considering my services. I look forward to the opportunity to support your firm.</p>
+            <p style="margin-top: 10px; font-style: italic;">Sincerely, Thomas Agbara</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .value-item, .tool-item').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "opacity 0.5s, transform 0.5s";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
